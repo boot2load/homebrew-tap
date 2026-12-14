@@ -4,6 +4,12 @@ class LoadOps < Formula
   url "https://github.com/boot2load/load-ops/archive/refs/tags/v1.0.2.tar.gz"
   sha256 "772ee0e32db113c5421155ec18a863a61e1410cd4ba12e7c650612eab427dc7f"
   license "MIT"
+  head "https://github.com/boot2load/load-ops.git", branch: "main"
+
+  livecheck do
+    url :stable
+    strategy :github_latest
+  end
 
   depends_on :macos
 
@@ -36,7 +42,16 @@ class LoadOps < Formula
   end
 
   test do
+    ENV["HOME"] = testpath
     assert_match "cores", shell_output("#{bin}/load-ops specs")
-    assert_match "GUARD_PAUSE_AT", shell_output("#{bin}/load-ops config")
+
+    # Settings: saved to the config file, checked, and reset.
+    assert_match "GUARD_PAUSE_AT=70", shell_output("#{bin}/load-ops set pause 70")
+    assert_match "GUARD_PAUSE_AT='70'", (testpath/".config/load-ops/config.sh").read
+    assert_match(/GUARD_PAUSE_AT\s+70\s+config/, shell_output("#{bin}/load-ops config"))
+    assert_match "must be a whole number", shell_output("#{bin}/load-ops set pause 500 2>&1", 1)
+    shell_output("#{bin}/load-ops reset")
+    assert_match(/GUARD_PAUSE_AT\s+75\s+default/, shell_output("#{bin}/load-ops config"))
+    assert_match "not running", shell_output("#{bin}/load-ops status", 1)
   end
 end
