@@ -1,13 +1,14 @@
 class LoadOps < Formula
   desc "Load guard and menu bar status for macOS build machines"
   homepage "https://github.com/boot2load/load-ops"
-  url "https://github.com/boot2load/load-ops/archive/refs/tags/v1.0.1.tar.gz"
-  sha256 "45b88eb980aafccb0bc0e5be5ca8533899c603d890945904ba775a666df1782f"
+  url "https://github.com/boot2load/load-ops/archive/refs/tags/v1.0.2.tar.gz"
+  sha256 "772ee0e32db113c5421155ec18a863a61e1410cd4ba12e7c650612eab427dc7f"
   license "MIT"
 
   depends_on :macos
 
   def install
+    zsh_completion.install "completions/_load-ops"
     libexec.install Dir["*"]
     bin.install_symlink libexec/"bin/load-ops"
     bin.install_symlink libexec/"load-guard/wait-for-capacity.sh" => "wait-for-capacity"
