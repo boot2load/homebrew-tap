@@ -1,8 +1,8 @@
 class LoadOps < Formula
   desc "Load guard and menu bar status for macOS build machines"
   homepage "https://github.com/boot2load/load-ops"
-  url "https://github.com/boot2load/load-ops/archive/refs/tags/v1.0.2.tar.gz"
-  sha256 "772ee0e32db113c5421155ec18a863a61e1410cd4ba12e7c650612eab427dc7f"
+  url "https://github.com/boot2load/load-ops/archive/refs/tags/v1.1.0.tar.gz"
+  sha256 "399c14fdf237edf11a299ee31fe407445dc4b57115a10ee48d0eaaebf73ab1f0"
   license "MIT"
   head "https://github.com/boot2load/load-ops.git", branch: "main"
 
